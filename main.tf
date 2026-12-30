@@ -24,12 +24,12 @@ provider "aws" {
 resource "aws_vpc" "main" {
   cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
-  tags = { Name = "devops-vpc" }
+  tags                 = { Name = "devops-vpc" }
 }
 
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.main.id
-  tags = { Name = "devops-igw" }
+  tags   = { Name = "devops-igw" }
 }
 
 resource "aws_subnet" "public" {
@@ -37,14 +37,14 @@ resource "aws_subnet" "public" {
   cidr_block              = var.public_subnet_cidr
   availability_zone       = "${var.aws_region}a"
   map_public_ip_on_launch = true
-  tags = { Name = "public-subnet" }
+  tags                    = { Name = "public-subnet" }
 }
 
 resource "aws_subnet" "private" {
   vpc_id            = aws_vpc.main.id
   cidr_block        = var.private_subnet_cidr
   availability_zone = "${var.aws_region}b"
-  tags = { Name = "private-subnet" }
+  tags              = { Name = "private-subnet" }
 }
 
 resource "aws_route_table" "public" {
