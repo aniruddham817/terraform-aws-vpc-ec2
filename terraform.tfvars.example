@@ -1,0 +1,3 @@
+# Copy to terraform.tfvars and fill your values. Do not commit terraform.tfvars.
+key_name = "my-key-pair"
+my_ip    = "YOUR_PUBLIC_IP/32"
